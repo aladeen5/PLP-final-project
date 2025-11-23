@@ -1,0 +1,72 @@
+{% load static %}
+<nav class="navbar">
+    <div class="container">
+        <div class="navbar-content">
+            <a href="{% url 'home' %}" class="nav-brand">
+                <i class="fas fa-robot"></i>
+                <span>AI Robo-Advisor</span>
+            </a>
+            
+            <ul class="nav-menu desktop-menu">
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'portfolio:dashboard' %}" class="nav-link">Dashboard</a></li>
+                    <li><a href="{% url 'portfolio:holdings' %}" class="nav-link">Portfolio</a></li>
+                    <li><a href="{% url 'portfolio:goals' %}" class="nav-link">Goals</a></li>
+                    <li><a href="{% url 'portfolio:transactions' %}" class="nav-link">Transactions</a></li>
+                {% else %}
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                {% endif %}
+            </ul>
+            
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <div class="user-dropdown">
+                        <button class="user-dropdown-btn">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span>{{ user.get_full_name|default:user.username }}</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="{% url 'accounts:profile' %}" class="dropdown-item">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a>
+                            <a href="{% url 'accounts:profile_edit' %}" class="dropdown-item">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="{% url 'accounts:logout' %}" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="btn-secondary">Login</a>
+                    <a href="{% url 'accounts:register' %}" class="btn-primary">Get Started</a>
+                {% endif %}
+            </div>
+            
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            {% if user.is_authenticated %}
+                <a href="{% url 'portfolio:dashboard' %}" class="mobile-menu-item">Dashboard</a>
+                <a href="{% url 'portfolio:holdings' %}" class="mobile-menu-item">Portfolio</a>
+                <a href="{% url 'portfolio:goals' %}" class="mobile-menu-item">Goals</a>
+                <a href="{% url 'accounts:profile' %}" class="mobile-menu-item">Profile</a>
+                <a href="{% url 'accounts:logout' %}" class="mobile-menu-item">Logout</a>
+            {% else %}
+                <a href="#features" class="mobile-menu-item">Features</a>
+                <a href="{% url 'accounts:login' %}" class="mobile-menu-item">Login</a>
+                <a href="{% url 'accounts:register' %}" class="mobile-menu-item btn-primary">Get Started</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>

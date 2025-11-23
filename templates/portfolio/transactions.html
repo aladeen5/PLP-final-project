@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Transactions - AI Robo-Advisor{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 3rem 0;">
+    <h1>Transaction History</h1>
+    
+    <table style="width: 100%; background: white; border-radius: 1rem; overflow: hidden; margin-top: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <thead style="background: #6366f1; color: white;">
+            <tr>
+                <th style="padding: 1rem; text-align: left;">Date</th>
+                <th style="padding: 1rem; text-align: left;">Type</th>
+                <th style="padding: 1rem; text-align: left;">Asset</th>
+                <th style="padding: 1rem; text-align: right;">Quantity</th>
+                <th style="padding: 1rem; text-align: right;">Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr style="border-bottom: 1px solid #e5e7eb;">
+                <td style="padding: 1rem;">{{ transaction.created_at|date:"M d, Y" }}</td>
+                <td style="padding: 1rem;">
+                    <span style="padding: 0.25rem 0.75rem; border-radius: 0.5rem; background: #dbeafe; color: #1e40af; font-size: 0.875rem;">
+                        {{ transaction.get_transaction_type_display }}
+                    </span>
+                </td>
+                <td style="padding: 1rem;">{{ transaction.asset.ticker|default:"-" }}</td>
+                <td style="padding: 1rem; text-align: right;">{{ transaction.quantity|default:"-" }}</td>
+                <td style="padding: 1rem; text-align: right;">${{ transaction.amount|floatformat:2 }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 2rem; text-align: center; color: #6b7280;">
+                    No transactions yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if is_paginated %}
+    <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 0.5rem;">
+        {% if page_obj.has_previous %}
+            <a href="?page=1" class="btn-secondary btn-sm">First</a>
+            <a href="?page={{ page_obj.previous_page_number }}" class="btn-secondary btn-sm">Previous</a>
+        {% endif %}
+        
+        <span style="padding: 0.5rem 1rem;">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="btn-secondary btn-sm">Next</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}" class="btn-secondary btn-sm">Last</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

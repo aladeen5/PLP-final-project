@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - AI Robo-Advisor{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 3rem 0;">
+    <div class="profile-container" style="max-width: 800px; margin: 0 auto;">
+        <h1>My Profile</h1>
+
+        <div class="profile-card" style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h3>Personal Information</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                <div>
+                    <strong>Name:</strong> {{ user.get_full_name }}
+                </div>
+                <div>
+                    <strong>Username:</strong> {{ user.username }}
+                </div>
+                <div>
+                    <strong>Email:</strong> {{ user.email }}
+                </div>
+                <div>
+                    <strong>Date Joined:</strong> {{ user.date_joined|date:"M d, Y" }}
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-card" style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h3>Financial Profile</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                <div>
+                    <strong>Age:</strong> {{ user.age|default:"Not set" }}
+                </div>
+                <div>
+                    <strong>Annual Income:</strong> ${{ user.annual_income|default:"Not set" }}
+                </div>
+                <div>
+                    <strong>Risk Tolerance:</strong> {{ user.get_risk_tolerance_display }}
+                </div>
+                <div>
+                    <strong>Investment Horizon:</strong> {{ user.investment_horizon|default:"Not set" }} years
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <a href="{% url 'accounts:profile_edit' %}" class="btn-primary">Edit Profile</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

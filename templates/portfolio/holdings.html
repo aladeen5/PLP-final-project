@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}My Holdings - AI Robo-Advisor{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 3rem 0;">
+    <h1>My Holdings</h1>
+
+    <table style="width: 100%; background: white; border-radius: 1rem; overflow: hidden; margin-top: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <thead style="background: #6366f1; color: white;">
+            <tr>
+                <th style="padding: 1rem; text-align: left;">Asset</th>
+                <th style="padding: 1rem; text-align: right;">Quantity</th>
+                <th style="padding: 1rem; text-align: right;">Avg Cost</th>
+                <th style="padding: 1rem; text-align: right;">Current Value</th>
+                <th style="padding: 1rem; text-align: right;">Return</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for holding in holdings %}
+            <tr style="border-bottom: 1px solid #e5e7eb;">
+                <td style="padding: 1rem;">
+                    <div>
+                        <strong>{{ holding.asset.ticker }}</strong>
+                        <div style="font-size: 0.875rem; color: #6b7280;">{{ holding.asset.name }}</div>
+                    </div>
+                </td>
+                <td style="padding: 1rem; text-align: right;">{{ holding.quantity }}</td>
+                <td style="padding: 1rem; text-align: right;">${{ holding.average_purchase_price|floatformat:2 }}</td>
+                <td style="padding: 1rem; text-align: right;">${{ holding.current_value|floatformat:2 }}</td>
+                <td style="padding: 1rem; text-align: right; {% if holding.total_return > 0 %}color: #10b981{% else %}color: #ef4444{% endif %};">
+                    {% if holding.total_return > 0 %}+{% endif %}{{ holding.total_return|floatformat:2 }}%
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 2rem; text-align: center; color: #6b7280;">
+                    No holdings yet. <a href="{% url 'portfolio:dashboard' %}">Get started</a> by getting a recommendation!
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

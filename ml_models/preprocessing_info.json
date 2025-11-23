@@ -1,0 +1,64 @@
+{
+  "scaler_mean": [
+    1.4589285714285714,
+    1.9517857142857142,
+    4.472619047619047,
+    2.257184523809524,
+    0.6490357142857144,
+    25418.438071428573,
+    0.4976190476190476,
+    0.5101190476190476,
+    2.936309523809524,
+    1.9529761904761904,
+    0.5979761904761904,
+    3.063690476190476,
+    2021.0732142857144
+  ],
+  "scaler_scale": [
+    1.1167464625261305,
+    1.4278469144920578,
+    1.7002696698210489,
+    0.9916160999905597,
+    0.20437832254055172,
+    14188.674380137985,
+    0.4999943310336224,
+    0.49989759438837417,
+    1.4284909451534817,
+    1.3782505126513043,
+    0.2333895158308814,
+    1.42306366333671,
+    1.4552848360653086
+  ],
+  "features": [
+    "institution_type",
+    "project_domain",
+    "team_size",
+    "avg_team_experience",
+    "innovation_score",
+    "funding_amount_usd",
+    "mentorship_support",
+    "incubation_support",
+    "market_readiness_level",
+    "competition_awards",
+    "business_model_score",
+    "technology_maturity",
+    "year"
+  ],
+  "categorical_encodings": {
+    "institution_type": [
+      "Non-technical",
+      "Private",
+      "Public",
+      "Technical"
+    ],
+    "project_domain": [
+      "AgriTech",
+      "EdTech",
+      "FinTech",
+      "GreenTech",
+      "HealthTech"
+    ]
+  },
+  "model_accuracy": 0.9785714149475098,
+  "rf_accuracy": 0.9047619047619048
+}
